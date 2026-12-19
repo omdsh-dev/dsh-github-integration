@@ -46,6 +46,16 @@ try {
           assert(available.some(skill => skill.name === name), name + ' missing from discovery')
           const item = await ctx.skills.get(name)
           assert(item.description && item.content.trim().length > 0, name + ' missing content')
+          // Check what the host actually serves. This Skill has no bundled GitHub provider.
+          const text = item.content
+          const preview = text.indexOf('只读预览与写入范围')
+          const write = text.indexOf('github_pr_create')
+          assert(preview >= 0 && write > preview, 'preview guidance must precede write examples')
+          const guidance = text.slice(preview, write)
+          assert(guidance.includes('展示草稿后停止'))
+          assert(guidance.includes('只执行用户已明确授权的写入'))
+          assert(guidance.includes('Creating a PR does not authorize upstream comments.'))
+          assert(guidance.includes('github_issue_list'))
         }
         console.log('DSH_DISCOVERY_OK')
         process.exit(0)
