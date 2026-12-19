@@ -25,3 +25,11 @@ node scripts/verify-release.mjs
 ## 许可证
 
 MIT
+
+## DSH 0.3.0-rc.4
+
+CI 在隔离的 DSH 配置中检查 `github-issue-pr` 的发现和内容读取。测试不会执行 Skill 中的指令或访问 GitHub 账号。
+
+```sh
+DSH_BIN=/path/to/node_modules/@deepseek-ai/dsh/lib/bin.js node scripts/verify-dsh.mjs
+```
