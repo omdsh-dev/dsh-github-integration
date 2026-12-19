@@ -28,6 +28,8 @@ MIT
 
 ## DSH 0.3.0-rc.4
 
+The stock host check verifies the preview and authorization guidance appears before write examples. The provider enforces tool permissions.
+
 CI loads the packaged Skill directory in a disposable DSH profile and verifies discovery and content retrieval. It never follows the instructions or changes GitHub data.
 
 ```sh
