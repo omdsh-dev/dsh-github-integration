@@ -25,3 +25,11 @@ The gate validates metadata, frontmatter, contained links, high-risk command pat
 ## License
 
 MIT
+
+## DSH 0.3.0-rc.4
+
+CI loads the packaged Skill directory in a disposable DSH profile and verifies discovery and content retrieval. It never follows the instructions or changes GitHub data.
+
+```sh
+DSH_BIN=/path/to/node_modules/@deepseek-ai/dsh/lib/bin.js node scripts/verify-dsh.mjs
+```
